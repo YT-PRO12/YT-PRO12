@@ -18,7 +18,14 @@ def validate_banner(path):
     }
     assert elements.get("title"), f"{path.name}: missing accessible title"
     assert elements.get("desc"), f"{path.name}: missing accessible description"
-    assert svg.get("viewBox"), f"{path.name}: missing responsive viewBox"
+    view_box = svg.get("viewBox", "").replace(",", " ").split()
+    try:
+        coordinates = [float(value) for value in view_box]
+    except ValueError as exc:
+        raise AssertionError(f"{path.name}: invalid responsive viewBox") from exc
+    assert len(coordinates) == 4, f"{path.name}: viewBox must contain four numbers"
+    assert all(__import__("math").isfinite(value) for value in coordinates), f"{path.name}: non-finite viewBox"
+    assert coordinates[2] > 0 and coordinates[3] > 0, f"{path.name}: viewBox dimensions must be positive"
 
 
 def main():
