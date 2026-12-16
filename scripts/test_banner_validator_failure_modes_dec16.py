@@ -24,10 +24,11 @@ class BannerValidatorFailureTests(unittest.TestCase):
             "missing label references",
         )
 
-    def test_rejects_nonfinite_or_zero_sized_viewboxes(self):
+    def test_rejects_missing_and_zero_sized_viewboxes(self):
         prefix = '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc"><title id="title">Banner</title><desc id="desc">Description</desc>'
-        self.assert_invalid(prefix + '<g/>' + '<metadata/>' + '<rect width="1" height="1"/>' + '</svg>', "viewBox")
-        self.assert_invalid(prefix + '</svg>', "viewBox dimensions must be positive")
+        self.assert_invalid(prefix + "</svg>", "viewBox must contain four numbers")
+        zero_area = prefix.replace("<desc", 'viewBox="0 0 0 10"><desc')
+        self.assert_invalid(zero_area + "</svg>", "viewBox dimensions must be positive")
 
 if __name__ == "__main__":
     unittest.main()
