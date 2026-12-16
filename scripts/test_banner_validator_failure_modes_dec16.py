@@ -25,9 +25,9 @@ class BannerValidatorFailureTests(unittest.TestCase):
         )
 
     def test_rejects_missing_and_zero_sized_viewboxes(self):
-        prefix = '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc"><title id="title">Banner</title><desc id="desc">Description</desc>'
-        self.assert_invalid(prefix + "</svg>", "viewBox must contain four numbers")
-        zero_area = prefix.replace("<desc", 'viewBox="0 0 0 10"><desc')
+        labelled = '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc"><title id="title">Banner</title><desc id="desc">Description</desc>'
+        self.assert_invalid(labelled + "</svg>", "viewBox must contain four numbers")
+        zero_area = labelled.replace("<svg ", '<svg viewBox="0 0 0 10" ', 1)
         self.assert_invalid(zero_area + "</svg>", "viewBox dimensions must be positive")
 
 if __name__ == "__main__":
