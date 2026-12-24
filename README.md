@@ -128,7 +128,7 @@ GitHub Actions workflows were triggered for these pushes. Their results should b
 - **Make changes reviewable.** Keep commits focused, document setup, and add regression coverage for behavior that can break.
 - **Explain the result.** Distinguish a local demo from a deployment, and a model score from real-world validation.
 
-**Currently building:** EvalForge, an assessment and evaluation platform under active development in a private repository. Alongside it, I'm strengthening Java problem-solving, backend reliability, and system-design fundamentals.
+**Current learning focus:** moving from independent project work toward maintainer-led collaboration: issue triage, code review, test design, and focused pull requests. I'm continuing to strengthen Java problem-solving, backend reliability, and system-design fundamentals.
 
 ---
 
